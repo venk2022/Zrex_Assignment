@@ -17,14 +17,6 @@ class HomeFeedScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.add_box_outlined),
-          onPressed: () => showAppSnackbar(
-            context,
-            'Create is not implemented in this assignment.',
-          ),
-        ),
-        centerTitle: true,
         title: const Text(
           'Instagram',
           style: TextStyle(
@@ -34,6 +26,13 @@ class HomeFeedScreen extends StatelessWidget {
           ),
         ),
         actions: <Widget>[
+          IconButton(
+            icon: const Icon(Icons.add_box_outlined),
+            onPressed: () => showAppSnackbar(
+              context,
+              'Create is not implemented in this assignment.',
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.favorite_border),
             onPressed: () => showAppSnackbar(
@@ -121,12 +120,15 @@ class HomeFeedScreen extends StatelessWidget {
         },
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add_box_outlined),
+            label: '',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.video_collection_outlined),
             label: '',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.send_outlined), label: ''),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: ''),
           BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: ''),
         ],
       ),

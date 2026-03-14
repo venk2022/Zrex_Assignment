@@ -72,15 +72,38 @@ class _PostCardState extends State<PostCard> {
                         fontSize: 13,
                       ),
                     ),
-                    Text(
-                      '${widget.post.location} - ${widget.post.audioLabel}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFFB5B5B5),
+                    if (widget.post.location.isNotEmpty)
+                      Text(
+                        widget.post.location,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: Color(0xFFB5B5B5),
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    if (widget.post.audioLabel.isNotEmpty)
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.music_note,
+                            size: 10,
+                            color: Color(0xFFB5B5B5),
+                          ),
+                          const SizedBox(width: 2),
+                          Expanded(
+                            child: Text(
+                              widget.post.audioLabel,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFFB5B5B5),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                   ],
                 ),
               ),
@@ -188,10 +211,17 @@ class _PostCardState extends State<PostCard> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
+          padding: const EdgeInsets.fromLTRB(14, 2, 14, 2),
           child: Text(
-            'View all ${widget.post.commentCount} comments - ${widget.post.postedAgo}',
+            'View all ${widget.post.commentCount} comments',
             style: const TextStyle(fontSize: 12, color: Color(0xFF9A9A9A)),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+          child: Text(
+            widget.post.postedAgo,
+            style: const TextStyle(fontSize: 11, color: Color(0xFF9A9A9A)),
           ),
         ),
       ],
