@@ -16,6 +16,16 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
 
     expect(find.text('Instagram'), findsOneWidget);
-    expect(find.byIcon(Icons.home), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (Widget widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'assets/icons/Home_icon.png',
+      ),
+      findsOneWidget,
+    );
   });
 }

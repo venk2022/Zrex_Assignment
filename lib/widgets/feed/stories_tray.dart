@@ -11,12 +11,12 @@ class StoriesTray extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 116,
+      height: 122,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         itemCount: stories.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (BuildContext context, int index) {
           final Story story = stories[index];
           return SizedBox(
@@ -24,15 +24,15 @@ class StoriesTray extends StatelessWidget {
             child: Column(
               children: <Widget>[
                 _StoryAvatar(story: story),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Text(
                   story.username,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
-                    height: 1,
+                    fontSize: 12,
+                    height: 1.1,
                   ),
                 ),
               ],
@@ -54,14 +54,20 @@ class _StoryAvatar extends StatelessWidget {
     final Widget avatar = ClipOval(
       child: CachedNetworkImage(
         imageUrl: story.avatarUrl,
-        width: 60,
-        height: 60,
+        width: 66,
+        height: 66,
         fit: BoxFit.cover,
         errorWidget: (_, __, ___) => Container(
-          width: 60,
-          height: 60,
+          width: 66,
+          height: 66,
           color: const Color(0xFF1A1A1A),
-          child: const Icon(Icons.person, color: Colors.white70),
+          child: const Center(
+            child: ImageIcon(
+              AssetImage('assets/icons/person_placeholder_icon.png'),
+              color: Colors.white70,
+              size: 22,
+            ),
+          ),
         ),
       ),
     );
@@ -70,7 +76,7 @@ class _StoryAvatar extends StatelessWidget {
       clipBehavior: Clip.none,
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.all(2.5),
+          padding: const EdgeInsets.all(2.8),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: story.hasUnreadStory
@@ -86,7 +92,7 @@ class _StoryAvatar extends StatelessWidget {
                 : null,
             border: story.hasUnreadStory
                 ? null
-                : Border.all(color: const Color(0xFF4A4A4A), width: 2),
+                : Border.all(color: const Color(0xFF747474), width: 2),
           ),
           child: Container(
             padding: const EdgeInsets.all(2),
@@ -99,17 +105,17 @@ class _StoryAvatar extends StatelessWidget {
         ),
         if (story.isOwnStory)
           Positioned(
-            right: -1,
-            bottom: 2,
+            right: -1.5,
+            bottom: 4,
             child: Container(
-              height: 22,
-              width: 22,
+              height: 24,
+              width: 24,
               decoration: BoxDecoration(
-                color: const Color(0xFF0095F6),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: Colors.black, width: 2),
               ),
-              child: const Icon(Icons.add, size: 14, color: Colors.white),
+              child: const Icon(Icons.add, size: 16, color: Colors.black),
             ),
           ),
       ],

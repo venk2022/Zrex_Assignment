@@ -15,6 +15,9 @@ class HomeFeedProvider extends ChangeNotifier {
   final List<Post> _posts = <Post>[];
   final Set<String> _likedPostIds = <String>{};
   final Set<String> _savedPostIds = <String>{};
+  final Map<String, int> _likeTapCounts = <String, int>{};
+  final Map<String, int> _commentTapCounts = <String, int>{};
+  final Map<String, int> _repostTapCounts = <String, int>{};
 
   bool _isInitialLoading = false;
   bool _isLoadingMore = false;
@@ -31,6 +34,9 @@ class HomeFeedProvider extends ChangeNotifier {
 
   bool isPostLiked(String postId) => _likedPostIds.contains(postId);
   bool isPostSaved(String postId) => _savedPostIds.contains(postId);
+  int likeTapCountFor(String postId) => _likeTapCounts[postId] ?? 0;
+  int commentTapCountFor(String postId) => _commentTapCounts[postId] ?? 0;
+  int repostTapCountFor(String postId) => _repostTapCounts[postId] ?? 0;
 
   Future<void> initialize() async {
     if (_isInitialLoading || _posts.isNotEmpty) {
@@ -74,6 +80,11 @@ class HomeFeedProvider extends ChangeNotifier {
     _error = null;
     _posts.clear();
     _stories.clear();
+    _likedPostIds.clear();
+    _savedPostIds.clear();
+    _likeTapCounts.clear();
+    _commentTapCounts.clear();
+    _repostTapCounts.clear();
     notifyListeners();
     await initialize();
   }
@@ -106,11 +117,27 @@ class HomeFeedProvider extends ChangeNotifier {
     }
   }
 
-  void toggleLike(String postId) {
-    if (_likedPostIds.contains(postId)) {
-      _likedPostIds.remove(postId);
-    } else {
+  void incrementLike(String postId) {
+    if ((_likeTapCounts[postId] ?? 0) == 0) {
+      _likeTapCounts[postId] = 1;
       _likedPostIds.add(postId);
+    } else {
+      _likeTapCounts[postId] = 0;
+      _likedPostIds.remove(postId);
+    }
+    notifyListeners();
+  }
+
+  void incrementComment(String postId) {
+    // Intentionally no-op: comment count should not increase on tap.
+    notifyListeners();
+  }
+
+  void incrementRepost(String postId) {
+    if ((_repostTapCounts[postId] ?? 0) == 0) {
+      _repostTapCounts[postId] = 1;
+    } else {
+      _repostTapCounts[postId] = 0;
     }
     notifyListeners();
   }

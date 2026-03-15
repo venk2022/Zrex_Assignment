@@ -5,7 +5,7 @@ void showAppSnackbar(BuildContext context, String message) {
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(
     SnackBar(
-      content: Text(message),
+      content: Text(message, style: const TextStyle(color: Colors.white)),
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       backgroundColor: const Color(0xFF262626),

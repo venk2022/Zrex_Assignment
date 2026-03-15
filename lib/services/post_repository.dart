@@ -102,6 +102,7 @@ class PostRepository {
       return Post(
         id: 'post_$offset',
         username: _usernames[userIndex],
+        isVerified: userIndex == 0,
         userAvatarUrl: _avatars[userIndex],
         location: random.nextBool() ? 'Mumbai, India' : 'Nagpur, India',
         audioLabel: _audioLabels[offset % _audioLabels.length],

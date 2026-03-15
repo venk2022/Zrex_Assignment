@@ -2,6 +2,7 @@ class Post {
   const Post({
     required this.id,
     required this.username,
+    required this.isVerified,
     required this.userAvatarUrl,
     required this.location,
     required this.audioLabel,
@@ -14,6 +15,7 @@ class Post {
 
   final String id;
   final String username;
+  final bool isVerified;
   final String userAvatarUrl;
   final String location;
   final String audioLabel;

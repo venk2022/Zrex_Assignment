@@ -123,7 +123,11 @@ class _PinchZoomOverlayImageState extends State<PinchZoomOverlayImage>
         errorWidget: (_, __, ___) => Container(
           color: const Color(0xFF121212),
           child: const Center(
-            child: Icon(Icons.broken_image_outlined, color: Colors.white70),
+            child: ImageIcon(
+              AssetImage('assets/icons/broken_image_placeholder_icon.png'),
+              color: Colors.white70,
+              size: 28,
+            ),
           ),
         ),
       ),

@@ -5,22 +5,17 @@ class PostWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         /// POST HEADER
         Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-
               const CircleAvatar(
                 radius: 18,
-                backgroundImage: NetworkImage(
-                  "https://picsum.photos/100",
-                ),
+                backgroundImage: NetworkImage("https://picsum.photos/100"),
               ),
 
               const SizedBox(width: 10),
@@ -30,21 +25,16 @@ class PostWidget extends StatelessWidget {
                 children: [
                   Text(
                     "username",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
 
-                  Text(
-                    "Original audio",
-                    style: TextStyle(fontSize: 12),
-                  )
+                  Text("Original audio", style: TextStyle(fontSize: 12)),
                 ],
               ),
 
               const Spacer(),
 
-              const Icon(Icons.more_vert)
+              const Icon(Icons.more_vert),
             ],
           ),
         ),
@@ -64,31 +54,38 @@ class PostWidget extends StatelessWidget {
         /// ACTION BUTTONS
         Row(
           children: [
-
             IconButton(
               icon: const Icon(Icons.favorite_border),
               onPressed: () {},
             ),
 
             IconButton(
-              icon: const Icon(Icons.chat_bubble_outline),
+              icon: const ImageIcon(
+                AssetImage('assets/icons/comment_round_outline_icon.png'),
+                color: Colors.white,
+              ),
               onPressed: () {},
             ),
 
             IconButton(
-              icon: const Icon(Icons.send),
+              icon: const ImageIcon(
+                AssetImage('assets/icons/share_icon.png'),
+                color: Colors.white,
+              ),
               onPressed: () {},
             ),
 
             const Spacer(),
 
             IconButton(
-              icon: const Icon(Icons.bookmark_border),
+              icon: const ImageIcon(
+                AssetImage('assets/icons/bookmark_outline_icon.png'),
+                color: Colors.white,
+              ),
               onPressed: () {},
             ),
           ],
         ),
-
       ],
     );
   }
