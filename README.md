@@ -1,16 +1,70 @@
-# zrex_assignment
+# Zrex Assignment
 
-A new Flutter project.
+Instagram-like home feed implementation in Flutter with stories, posts, carousel media, pinch-to-zoom, local interactions, shimmer loading state, and lazy pagination.
 
-## Getting Started
+## State Management Choice
 
-This project is a starting point for a Flutter application.
+This project uses `Provider` with `ChangeNotifier` (see `HomeFeedProvider`) for feed state.
 
-A few resources to get you started if this is your first Flutter project:
+Why this choice:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Simple and lightweight for assignment-scale architecture.
+- Clear separation of concerns:
+	- `PostRepository` handles data fetching and latency simulation.
+	- `HomeFeedProvider` handles UI state (loading, pagination, interaction states).
+	- Widgets stay mostly presentation-focused.
+- Easy to scale for this use case without extra boilerplate.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Examples of state managed by provider:
+
+- Initial loading and error state.
+- Stories and post list data.
+- Pagination state (`isLoadingMore`, `hasMore`, current page).
+- Local interaction state (like/save/repost toggles/counters).
+
+## How To Run
+
+### Prerequisites
+
+- Flutter SDK installed and available in PATH.
+- A connected device/emulator/simulator.
+
+### Run in Debug
+
+1. Install dependencies:
+
+```bash
+flutter pub get
+```
+
+2. Start the app:
+
+```bash
+flutter run
+```
+
+### Build Release Artifacts
+
+Android APK:
+
+```bash
+flutter build apk --release
+```
+
+Android App Bundle:
+
+```bash
+flutter build appbundle --release
+```
+
+iOS (macOS only, with Xcode setup):
+
+```bash
+flutter build ios --release
+```
+
+### Run Tests
+
+```bash
+flutter test
+```

@@ -11,20 +11,20 @@ class StoriesTray extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 122,
+      height: 118,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         itemCount: stories.length,
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (BuildContext context, int index) {
           final Story story = stories[index];
           return SizedBox(
-            width: 82,
+            width: 80,
             child: Column(
               children: <Widget>[
                 _StoryAvatar(story: story),
-                const SizedBox(height: 6),
+                const SizedBox(height: 5),
                 Text(
                   story.username,
                   maxLines: 1,

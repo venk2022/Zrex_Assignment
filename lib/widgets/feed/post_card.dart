@@ -57,17 +57,17 @@ class _PostCardState extends State<PostCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           child: Row(
             children: <Widget>[
               CircleAvatar(
-                radius: 24,
+                radius: 22,
                 backgroundColor: const Color(0xFF1D1D1D),
                 child: ClipOval(
                   child: CachedNetworkImage(
                     imageUrl: widget.post.userAvatarUrl,
-                    width: 48,
-                    height: 48,
+                    width: 44,
+                    height: 44,
                     fit: BoxFit.cover,
                     errorWidget: (_, __, ___) => const _AssetPostIcon(
                       assetPath: 'assets/icons/person_placeholder_icon.png',
@@ -97,12 +97,12 @@ class _PostCardState extends State<PostCard> {
                           ),
                         ),
                         if (widget.post.isVerified) ...<Widget>[
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 1),
                           const _AssetPostIcon(
                             assetPath: 'assets/icons/verification_icon.png',
                             color: Colors.white,
                             size: 16,
-                            scale: 0.9,
+                            scale: 0.8,
                           ),
                         ],
                       ],
@@ -121,7 +121,7 @@ class _PostCardState extends State<PostCard> {
                           child: Text(
                             '${widget.post.username} - ${widget.post.audioLabel}',
                             style: const TextStyle(
-                              fontSize: 13,
+                              fontSize: 12,
                               color: Colors.white,
                             ),
                             maxLines: 1,
@@ -144,7 +144,11 @@ class _PostCardState extends State<PostCard> {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.more_horiz, color: Colors.white),
+                icon: const Icon(
+                  Icons.more_horiz,
+                  color: Colors.white,
+                  size: 22,
+                ),
                 onPressed: () => showAppSnackbar(
                   context,
                   'More actions are not implemented yet.',
@@ -178,7 +182,7 @@ class _PostCardState extends State<PostCard> {
         ),
         if (widget.post.imageUrls.length > 1)
           Padding(
-            padding: const EdgeInsets.only(top: 10, bottom: 6),
+            padding: const EdgeInsets.only(top: 8, bottom: 5),
             child: Center(
               child: AnimatedSmoothIndicator(
                 activeIndex: _currentIndex,
@@ -186,15 +190,15 @@ class _PostCardState extends State<PostCard> {
                 effect: const SlideEffect(
                   dotColor: Color(0xFF525A67),
                   activeDotColor: Color(0xFF5A74FF),
-                  dotHeight: 7,
-                  dotWidth: 7,
-                  spacing: 4,
+                  dotHeight: 6,
+                  dotWidth: 6,
+                  spacing: 3,
                 ),
               ),
             ),
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(10, 2, 6, 6),
+          padding: const EdgeInsets.fromLTRB(12, 2, 12, 8),
           child: Row(
             children: <Widget>[
               InkWell(
@@ -209,14 +213,14 @@ class _PostCardState extends State<PostCard> {
                     children: <Widget>[
                       Icon(
                         isLiked ? Icons.favorite : Icons.favorite_border,
-                        size: 23,
+                        size: 22,
                         color: isLiked ? const Color(0xFFED4956) : Colors.white,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Text(
                         _formatCompactCount(likeCount),
                         style: const TextStyle(
-                          fontSize: 21,
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -224,7 +228,7 @@ class _PostCardState extends State<PostCard> {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 7),
               InkWell(
                 borderRadius: BorderRadius.circular(24),
                 onTap: () => showAppSnackbar(
@@ -241,15 +245,15 @@ class _PostCardState extends State<PostCard> {
                       const _AssetPostIcon(
                         assetPath:
                             'assets/icons/comment_round_outline_icon.png',
-                        size: 24,
+                        size: 22,
                         color: Colors.white,
                         scale: 0.95,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Text(
                         _formatCompactCount(commentCount),
                         style: const TextStyle(
-                          fontSize: 21,
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -257,7 +261,7 @@ class _PostCardState extends State<PostCard> {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 7),
               InkWell(
                 borderRadius: BorderRadius.circular(24),
                 onTap: () => provider.incrementRepost(widget.post.id),
@@ -274,11 +278,11 @@ class _PostCardState extends State<PostCard> {
                         color: Colors.white,
                         scale: 0.93,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
                       Text(
                         _formatCompactCount(repostCount),
                         style: const TextStyle(
-                          fontSize: 21,
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -286,6 +290,7 @@ class _PostCardState extends State<PostCard> {
                   ),
                 ),
               ),
+              const SizedBox(width: 3),
               IconButton(
                 onPressed: () => showAppSnackbar(
                   context,
@@ -293,12 +298,12 @@ class _PostCardState extends State<PostCard> {
                 ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints.tightFor(
-                  width: 36,
-                  height: 36,
+                  width: 34,
+                  height: 34,
                 ),
                 icon: const _AssetPostIcon(
                   assetPath: 'assets/icons/share_icon.png',
-                  size: 24,
+                  size: 22,
                   color: Colors.white,
                   scale: 0.91,
                 ),
@@ -306,11 +311,16 @@ class _PostCardState extends State<PostCard> {
               const Spacer(),
               IconButton(
                 onPressed: () => provider.toggleSave(widget.post.id),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints.tightFor(
+                  width: 34,
+                  height: 34,
+                ),
                 icon: _AssetPostIcon(
                   assetPath: isSaved
                       ? 'assets/icons/bookmark_filled_icon.png'
                       : 'assets/icons/bookmark_outline_icon.png',
-                  size: 24,
+                  size: 22,
                   color: Colors.white,
                   scale: 0.92,
                 ),

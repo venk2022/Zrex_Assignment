@@ -49,9 +49,9 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 56,
+        toolbarHeight: 54,
         leading: IconButton(
-          icon: const Icon(Icons.add, size: 30),
+          icon: const Icon(Icons.add, size: 29),
           onPressed: () => showAppSnackbar(
             context,
             'Create is not implemented in this assignment.',
@@ -61,7 +61,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
         title: Text(
           'Instagram',
           style: GoogleFonts.grandHotel(
-            fontSize: 32,
+            fontSize: 34,
             fontWeight: FontWeight.w500,
             color: Colors.white,
             height: 0.95,
@@ -69,7 +69,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
         ),
         actions: <Widget>[
           IconButton(
-            icon: const Icon(Icons.favorite_border, size: 30),
+            icon: const Icon(Icons.favorite_border, size: 29),
             onPressed: () => showAppSnackbar(
               context,
               'Notifications are not implemented in this assignment.',
@@ -137,7 +137,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white,
         type: BottomNavigationBarType.fixed,
-        iconSize: 28,
+        iconSize: 26,
         selectedFontSize: 0,
         unselectedFontSize: 0,
         showSelectedLabels: false,
